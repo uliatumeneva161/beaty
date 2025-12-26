@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éclat Beauty | Роскошная косметика</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f9f7f4; }
+        ::-webkit-scrollbar-thumb { background: #c9a27c; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b28967; }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f9f7f4;
+            color: #2b2b2b;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        header {
+            height: 100vh;
+            background: url('https://www.wingsbeat.shop/img/ybc_blog/post/Siero-viso-10-motivi-per-utilizzarlo.jpg') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        header .content {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 60px 80px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 25px;
+            letter-spacing: 1.5px;
+            color: #2b2b2b;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            padding: 16px 45px;
+            background: linear-gradient(135deg, #c9a27c, #d4b699);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(201, 162, 124, 0.3);
+        }
+        
+        .cta-btn:hover { 
+            background: linear-gradient(135deg, #b28967, #c9a27c);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(201, 162, 124, 0.4);
+        }
+        
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .cta-btn:hover::after {
+            width: 300px; height: 300px;
+        }
+        
+        section {
+            padding: 120px 20px;
+            max-width: 1200px;
+            margin: auto;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 70px;
+            color: #2b2b2b;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px; left: 50%;
+            transform: translateX(-50%);
+            width: 80px; height: 4px;
+            background: linear-gradient(90deg, #c9a27c, #d4b699);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+        
+        .section-title:hover::after { width: 140px; }
+        
+        .about {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .imgs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 600px;
+        }
+        
+        .imgs img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.5s ease;
+            object-fit: cover;
+        }
+        
+        .imgs img:hover {
+            transform: scale(1.03);
+            z-index: 2;
+            position: relative;
+        }
+        
+        .imgs img:nth-child(1) { height: 280px; margin-top: 30px; }
+        .imgs img:nth-child(2) { height: 400px; margin-top: -50px; }
+        .imgs img:nth-child(3) { height: 320px; margin-top: 10px; }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #4a4a4a;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #c9a27c;
+        }
+        
+        /* УСЛУГИ */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+        
+        .service {
+            padding: 40px 30px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(201, 162, 124, 0.1);
+        }
+        
+        .service:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.15);
+        }
+        
+        .service::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 162, 124, 0.1), transparent);
+            transition: left 0.8s;
+        }
+        
+        .service:hover::before { left: 100%; }
+        
+        .service img {
+            width: 100%;
+            height: 320px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .service:hover img { transform: scale(1.05); }
+        
+        .service h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #2b2b2b;
+        }
+        
+        .service p {
+            color: #6b6b6b;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        /* ГАЛЕРЕЯ */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .gallery img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            filter: brightness(0.95);
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+            filter: brightness(1.05);
+            z-index: 10;
+            position: relative;
+        }
+        
+        /* КОНТАКТЫ */
+        .contact-form {
+            max-width: 700px;
+            margin: 80px auto 0;
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(201, 162, 124, 0.15);
+        }
+        
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 5px;
+            background: linear-gradient(90deg, #c9a27c, #d4b699);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4a4a4a;
+            font-size: 1.1rem;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 12px;
+            border: 2px solid #e8e4df;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            background: #fcfbf9;
+            color: #2b2b2b;
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #c9a27c;
+            box-shadow: 0 0 0 3px rgba(201, 162, 124, 0.1);
+            background: white;
+        }
+        
+        .contact-form textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+        
+        .contact-form button {
+            background: linear-gradient(135deg, #c9a27c, #d4b699);
+            border: none;
+            padding: 18px 45px;
+            color: white;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: block;
+            margin: 30px auto 0;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(201, 162, 124, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .contact-form button:hover { 
+            background: linear-gradient(135deg, #b28967, #c9a27c);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(201, 162, 124, 0.4);
+        }
+        
+        /* ФУТЕР */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 100px;
+            color: #6b6b6b;
+            background: white;
+            border-top: 1px solid #e8e4df;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 100px; height: 4px;
+            background: linear-gradient(90deg, #c9a27c, #d4b699);
+        }
+        
+        /* АНИМАЦИИ */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: #f44336 !important;
+            background: rgba(244, 67, 54, 0.05) !important;
+        }
+        
+        .form-group.error label { color: #f44336 !important; }
+        
+        .error-message {
+            color: #f44336;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .success-message { animation: slideDown 0.5s ease; }
+        
+        .parallax-title {
+            transform: translateY(30px);
+            opacity: 0;
+            transition: transform 0.8s ease, opacity 0.8s ease;
+        }
+        
+        .parallax-title.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 1024px) {
+            header h1 { font-size: 3.2rem; }
+            header .content { padding: 50px 60px; }
+            .section-title { font-size: 2.5rem; }
+        }
+        
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            header p { font-size: 1.1rem; }
+            header .content { padding: 40px 30px; margin: 0 20px; }
+            .section-title { font-size: 2.2rem; margin-bottom: 50px; }
+            .imgs { grid-template-columns: 1fr; gap: 20px; }
+            .imgs img:nth-child(1),
+            .imgs img:nth-child(2),
+            .imgs img:nth-child(3) { height: 300px; margin-top: 0; }
+            .services { grid-template-columns: 1fr; gap: 30px; }
+            .gallery { grid-template-columns: 1fr; gap: 20px; }
+            .contact-form { padding: 30px; margin-top: 50px; }
+        }
+        
+        @media (max-width: 480px) {
+            header h1 { font-size: 2rem; }
+            header p { font-size: 1rem; }
+            .cta-btn { padding: 14px 35px; }
+            .section-title { font-size: 1.8rem; }
+            .contact-form { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="content" data-aos="fade-up" data-aos-delay="300">
+            <h1>Éclat Beauty</h1>
+            <p>Роскошная органическая косметика, вдохновленная природой и созданная для сияния.</p>
+            <a href="#about" class="cta-btn">Подробнее</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title parallax-title" data-aos="fade-up">О бренде</h2>
+        <div class="about">
+            <div class="imgs">
+                <img src="https://i.pinimg.com/736x/e0/47/d9/e047d99af1401ede8e3e2a26fe64c472.jpg" 
+                     alt="cosmetics"
+                     data-aos="fade-right" 
+                     data-aos-delay="200">
+                <img src="https://i.pinimg.com/736x/f4/5c/36/f45c3603aaf44bf6c97ea64ae0f64c46.jpg" 
+                     alt="cosmetics"
+                     data-aos="fade-up" 
+                     data-aos-delay="300">
+                <img src="https://i.pinimg.com/736x/83/24/35/832435c8c94d80f001b6162ff3c52009.jpg" 
+                     alt="cosmetics"
+                     data-aos="fade-left" 
+                     data-aos-delay="200">
+            </div>
+            <div class="about-text" data-aos="fade-left" data-aos-delay="500">
+                <p>Наша косметика сочетает в себе высококачественные натуральные ингредиенты, инновационные формулы и изысканный дизайн. Мы создаем продукцию, которая подчеркивает естественную красоту и дарит ощущение утонченной роскоши.</p>
+                <p style="margin-top: 20px;">Каждый продукт Éclat Beauty — это гармония природы и науки, созданная для того, чтобы подчеркнуть вашу уникальность.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title parallax-title" data-aos="fade-up">Наши продукты</h2>
+        <div class="services">
+            <div class="service" data-aos="flip-left" data-aos-delay="200">
+                <img src="https://i.pinimg.com/736x/db/72/ec/db72ec9c5ce6172d10b1eb703f98afb1.jpg" alt="Уход за кожей">
+                <h3>Уход за кожей</h3>
+                <p>Натуральные крема, сыворотки и масла для сияющего и здорового вида вашей кожи.</p>
+            </div>
+            <div class="service" data-aos="flip-left" data-aos-delay="400">
+                <img src="https://i.pinimg.com/736x/5b/f6/53/5bf653826745927782ae0bea32c0df86.jpg" alt="Парфюмерия">
+                <h3>Парфюмерия</h3>
+                <p>Легкие, элегантные, благородные ароматы на основе эфирных масел. Уникальные композиции.</p>
+            </div>
+            <div class="service" data-aos="flip-left" data-aos-delay="600">
+                <img src="https://i.pinimg.com/736x/68/77/3a/68773a842c9238006b2a1e6d3a08b62c.jpg" alt="Макияж">
+                <h3>Макияж</h3>
+                <p>Деликатные оттенки и текстуры, создающие утонченность и естественность. Vegan-friendly.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title parallax-title" data-aos="fade-up">Галерея вдохновения</h2>
+        <div class="gallery">
+            <img src="https://i.pinimg.com/736x/0e/45/ec/0e45ece5e9a3bd61551b7af4e694b818.jpg" 
+                 alt="Продукция 1" 
+                 data-aos="zoom-in" 
+                 data-aos-delay="200">
+            <img src="https://i.pinimg.com/736x/5e/0c/ad/5e0cade6550f52af19ea2863491a51d2.jpg" 
+                 alt="Продукция 2" 
+                 data-aos="zoom-in" 
+                 data-aos-delay="300">
+            <img src="https://i.pinimg.com/736x/60/c5/5e/60c55e4fd4442c88fcd94adf474106b2.jpg" 
+                 alt="Продукция 3" 
+                 data-aos="zoom-in" 
+                 data-aos-delay="400">
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title parallax-title" data-aos="fade-up">Свяжитесь с нами</h2>
+        <form class="contact-form" data-aos="zoom-in-up" data-aos-delay="300">
+            <div class="form-group">
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" placeholder="Введите ваше имя" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Ваш email</label>
+                <input type="email" id="email" placeholder="Введите ваш email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Ваше сообщение</label>
+                <textarea id="message" placeholder="Расскажите, что вас интересует..." required></textarea>
+            </div>
+            <button type="submit">Отправить сообщение</button>
+        </form>
+    </section>
+
+    <footer data-aos="fade-up" data-aos-delay="200">
+        <h3>Éclat Beauty</h3>
+        <p>Роскошная косметика для сияющей красоты</p>
+        <p style="margin-top: 30px; font-size: 0.95rem;">© 2025 Éclat Beauty. Все права защищены.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Инициализация AOS
+            AOS.init({
+                duration: 1200,
+                offset: 120,
+                easing: 'ease-out-cubic',
+                once: false,
+                mirror: true,
+                disable: function() {
+                    return window.innerWidth < 768;
+                }
+            });
+
+            // Плавный скролл для якорных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Обработка формы
+            const contactForm = document.querySelector('.contact-form');
+            if(contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    
+                    // Валидация
+                    const nameInput = this.querySelector('#name');
+                    const emailInput = this.querySelector('#email');
+                    const messageInput = this.querySelector('#message');
+                    
+                    // Сброс ошибок
+                    this.querySelectorAll('.error-message').forEach(el => el.remove());
+                    this.querySelectorAll('.form-group').forEach(el => el.classList.remove('error'));
+                    
+                    // Проверка
+                    let isValid = true;
+                    
+                    if(!nameInput.value.trim()) {
+                        showError(nameInput, 'Введите ваше имя');
+                        isValid = false;
+                    }
+                    
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if(!emailInput.value.trim() || !emailRegex.test(emailInput.value)) {
+                        showError(emailInput, 'Введите корректный email');
+                        isValid = false;
+                    }
+                    
+                    if(!messageInput.value.trim() || messageInput.value.trim().length < 10) {
+                        showError(messageInput, 'Сообщение должно быть не менее 10 символов');
+                        isValid = false;
+                    }
+                    
+                    if(!isValid) return;
+                    
+                    // Имитация отправки
+                    submitBtn.textContent = 'Отправка...';
+                    submitBtn.disabled = true;
+                    submitBtn.style.opacity = '0.8';
+                    
+                    setTimeout(() => {
+                        submitBtn.textContent = '✓ Отправлено!';
+                        submitBtn.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+                        
+                        // Показать сообщение об успехе
+                        const successMsg = document.createElement('div');
+                        successMsg.innerHTML = `
+                            <div style="background: linear-gradient(135deg, #4CAF50, #45a049); 
+                                        color: white; padding: 20px; border-radius: 10px; 
+                                        text-align: center; margin-top: 20px;">
+                                <h4 style="margin-bottom: 10px;">✓ Сообщение отправлено!</h4>
+                                <p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+                            </div>
+                        `;
+                        contactForm.appendChild(successMsg);
+                        
+                        // Сброс формы
+                        setTimeout(() => {
+                            contactForm.reset();
+                            submitBtn.textContent = originalText;
+                            submitBtn.disabled = false;
+                            submitBtn.style.opacity = '1';
+                            submitBtn.style.background = 'linear-gradient(135deg, #c9a27c, #d4b699)';
+                            successMsg.remove();
+                        }, 3000);
+                    }, 1500);
+                    
+                    function showError(input, message) {
+                        const formGroup = input.closest('.form-group');
+                        formGroup.classList.add('error');
+                        
+                        const errorElement = document.createElement('div');
+                        errorElement.className = 'error-message';
+                        errorElement.textContent = message;
+                        formGroup.appendChild(errorElement);
+                        
+                        input.style.borderColor = '#f44336';
+                        input.style.animation = 'shake 0.3s ease';
+                        setTimeout(() => input.style.animation = '', 300);
+                    }
+                });
+            }
+
+            // Параллакс для заголовков
+            const parallaxTitles = document.querySelectorAll('.parallax-title');
+            function checkParallaxTitles() {
+                parallaxTitles.forEach(el => {
+                    const position = el.getBoundingClientRect();
+                    if(position.top < window.innerHeight - 100) {
+                        el.classList.add('visible');
+                    }
+                });
+            }
+            window.addEventListener('scroll', checkParallaxTitles);
+            checkParallaxTitles();
+
+            // Модальное окно для галереи
+            document.querySelectorAll('.gallery img').forEach(img => {
+                img.addEventListener('click', function() {
+                    const modal = document.createElement('div');
+                    modal.style.cssText = `
+                        position: fixed; top: 0; left: 0;
+                        width: 100%; height: 100%;
+                        background: rgba(0,0,0,0.9);
+                        display: flex; justify-content: center;
+                        align-items: center; z-index: 1000;
+                        opacity: 0; transition: opacity 0.3s;
+                    `;
+                    
+                    const modalImg = document.createElement('img');
+                    modalImg.src = this.src;
+                    modalImg.alt = this.alt;
+                    modalImg.style.cssText = `
+                        max-width: 90%; max-height: 90%;
+                        border-radius: 10px; transform: scale(0.8);
+                        transition: transform 0.3s;
+                    `;
+                    
+                    modal.appendChild(modalImg);
+                    document.body.appendChild(modal);
+                    
+                    setTimeout(() => {
+                        modal.style.opacity = '1';
+                        modalImg.style.transform = 'scale(1)';
+                    }, 10);
+                    
+                    modal.addEventListener('click', function(e) {
+                        if(e.target === modal) {
+                            modal.style.opacity = '0';
+                            modalImg.style.transform = 'scale(0.8)';
+                            setTimeout(() => modal.remove(), 300);
+                        }
+                    });
+                    
+                    document.addEventListener('keydown', function closeModal(e) {
+                        if(e.key === 'Escape') {
+                            modal.style.opacity = '0';
+                            modalImg.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                modal.remove();
+                                document.removeEventListener('keydown', closeModal);
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
